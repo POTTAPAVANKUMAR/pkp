@@ -1,0 +1,54 @@
+// counter_app.pkp — Write ONCE, build for Web (WASM), Desktop, iOS & Android
+var count = 0;
+var userName = "World";
+
+void Increment() {
+    count++;
+    Render();
+}
+
+void Decrement() {
+    count--;
+    Render();
+}
+
+void AddFive() {
+    count += 5;
+    Render();
+}
+
+void Reset() {
+    count = 0;
+    Render();
+}
+
+void OnNameChanged(string val) {
+    if (val.Length == 0) {
+        userName = "World";
+    } else {
+        userName = val;
+    }
+    Render();
+}
+
+void Render() {
+    UI.Title("PKP Counter App");
+    UI.Heading($"Hello, {userName}!");
+    UI.Text("One C#-style .pkp file compiled straight to native machine code and WebAssembly.");
+    UI.BeginCard();
+    UI.Stat("Current Count", $"{count}");
+    var clamped = count < 0 ? 0 : (count > 20 ? 20 : count);
+    UI.Progress((double)clamped, 20.0);
+    UI.BeginRow();
+    UI.Button("-1", Decrement);
+    UI.Button("Reset", Reset);
+    UI.Button("+1", Increment);
+    UI.Button("+5", AddFive);
+    UI.EndRow();
+    UI.EndCard();
+    UI.Divider();
+    UI.Input("Type your name to greet...", OnNameChanged);
+}
+
+UI.Theme("dark");
+UI.Start(Render);

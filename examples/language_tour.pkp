@@ -1,0 +1,74 @@
+// language_tour.pkp — Enums, switch, arrays, loops, recursion, and string interpolation
+enum Target {
+    Web,
+    Desktop,
+    iOS,
+    Android
+}
+
+int Fib(int n) {
+    if (n <= 1) return n;
+    return Fib(n - 1) + Fib(n - 2);
+}
+
+string TargetName(Target t) {
+    switch (t) {
+        case Target.Web:
+            return "Web (WebAssembly)";
+        case Target.Desktop:
+            return "Desktop (Native)";
+        case Target.iOS:
+            return "iOS (SwiftUI + C ABI)";
+        case Target.Android:
+            return "Android (Compose + JNI)";
+        default:
+            return "Unknown";
+    }
+}
+
+Console.WriteLine("=== PKP Language Tour ===");
+
+var nums = [10, 20, 30];
+nums.Add(40);
+nums.Add(50);
+
+var sum = 0;
+foreach (var n in nums) {
+    sum += n;
+}
+Console.WriteLine($"Array count = {nums.Length}, sum = {sum}");
+
+var targets = [Target.Web, Target.Desktop, Target.iOS, Target.Android];
+foreach (var t in targets) {
+    Console.WriteLine($"  - {TargetName(t)}");
+}
+
+// for loop + continue + break
+var total = 0;
+for (var i = 0; i < 10; i++) {
+    if (i == 3) continue;
+    if (i == 8) break;
+    total += i;
+}
+Console.WriteLine($"Loop total = {total}");
+
+// while loop
+var w = 1;
+while (w < 16) {
+    w *= 2;
+}
+Console.WriteLine($"Next power of 2 = {w}");
+
+// Recursion
+Console.WriteLine($"Fib(10) = {Fib(10)}");
+
+// String switch & comparison
+var lang = "PKP";
+switch (lang) {
+    case "PKP":
+        Console.WriteLine($"Language confirmed: {lang} (len={lang.Length})");
+        break;
+    default:
+        Console.WriteLine("Other");
+        break;
+}

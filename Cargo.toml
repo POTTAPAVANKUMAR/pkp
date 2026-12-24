@@ -1,0 +1,12 @@
+[package]
+name = "pkp"
+version = "0.1.0"
+edition = "2021"
+description = "PKP (.pkp) — An easy, C#-inspired machine-level language targeting Web (WebAssembly), Desktop, iOS, and Android."
+license = "MIT"
+
+[[bin]]
+name = "pkp"
+path = "src/main.rs"
+
+[dependencies]

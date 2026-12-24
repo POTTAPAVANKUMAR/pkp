@@ -1,0 +1,8 @@
+/target/
+/dist/
+*.o
+*.a
+*.so
+*.wasm
+*.out
+.DS_Store

@@ -1,0 +1,7 @@
+// hello.pkp — Simple C#-style PKP program (no boilerplate needed!)
+var name = "Developer";
+Console.WriteLine($"Hello, {name}! Welcome to PKP.");
+
+int Add(int a, int b) => a + b;
+Console.WriteLine($"2 + 3 = {Add(2, 3)}");
+Console.WriteLine($"sqrt(144) = {Math.Sqrt(144.0)}");

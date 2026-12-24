@@ -1,0 +1,45 @@
+// systems.pkp — Machine-level memory, pointers, structs, and bitwise ops
+struct Vec2 {
+    public double X;
+    public double Y;
+
+    public double LengthSq() {
+        return X * X + Y * Y;
+    }
+
+    public void Scale(double factor) {
+        X *= factor;
+        Y *= factor;
+    }
+}
+
+Console.WriteLine("=== PKP Machine-Level Demo ===");
+Console.WriteLine($"sizeof(int)    = {sizeof(int)} bytes");
+Console.WriteLine($"sizeof(long)   = {sizeof(long)} bytes");
+Console.WriteLine($"sizeof(double) = {sizeof(double)} bytes");
+Console.WriteLine($"sizeof(Vec2)   = {sizeof(Vec2)} bytes");
+
+// Structs with methods
+var v = new Vec2 { X = 3.0, Y = 4.0 };
+Console.WriteLine($"Vec2({v.X}, {v.Y}) len^2 = {v.LengthSq()}");
+v.Scale(2.0);
+Console.WriteLine($"Scaled Vec2({v.X}, {v.Y}) len^2 = {v.LengthSq()}");
+
+// Direct pointers (native memory AND WASM linear memory!)
+int number = 42;
+ptr<int> addr = &number;
+*addr = 1337;
+Console.WriteLine($"Pointer write verified: number = {number}");
+
+// Raw byte heap allocation
+var buf = Memory.Alloc(4);
+Memory.WriteByte(buf, 0, (byte)80); // 'P'
+Memory.WriteByte(buf, 1, (byte)75); // 'K'
+Memory.WriteByte(buf, 2, (byte)80); // 'P'
+Memory.WriteByte(buf, 3, (byte)33); // '!'
+Console.WriteLine($"Heap bytes: {Memory.ReadByte(buf, 0)}, {Memory.ReadByte(buf, 1)}, {Memory.ReadByte(buf, 2)}, {Memory.ReadByte(buf, 3)}");
+Memory.Free(buf);
+
+// Bitwise operations
+var flags = (1 << 0) | (1 << 3);
+Console.WriteLine($"Flags mask = {flags}, bit3 set = {(flags & (1 << 3)) != 0}");
